@@ -11,4 +11,4 @@ Each project has its own dedicated folder and wiki page for documentation, code,
 
 | Project | Description | Status |
 |:--------|:------------|:-------|
-| [BalanceBot](wiki/BalanceBot.md) | A two-wheeled self-balancing robot using LQR control and Kalman filtering. | 🚧 In Progress |
+| [BalanceBot](wiki/BalanceBot) | A two-wheeled self-balancing robot using LQR control and Kalman filtering. | 🚧 In Progress |
