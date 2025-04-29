@@ -1,7 +1,3 @@
-# Hardware Design
-
----
-
 ## 1. Chassis
 
 - Simple rectangular body
