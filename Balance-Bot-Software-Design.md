@@ -1,6 +1,4 @@
-# Balance Bot Simulation Project
-
-This project simulates a simple two-wheeled balancing robot ("BalanceBot") in ROS 2 and Gazebo.  It uses `ros2_control` for motor control and a custom URDF/Xacro model of the robot. I made the simulation to test control & sensor filtering strategies a lot quicker.
+I simulated a simple two-wheeled balancing robot ("BalanceBot") in ROS 2 and Gazebo.  It uses `ros2_control` for motor control and a custom URDF/Xacro model of the robot. I made the simulation to test control & sensor filtering strategies a lot quicker.
 
 ---
 
