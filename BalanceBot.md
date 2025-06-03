@@ -3,7 +3,7 @@
 | Component | Status |
 |:--------|:-------|
 | [Hardware Design](Balance-Bot-Hardware-Design) | 🚧 In Progress |
-| [Software Design](Balance-Bot-Software-Design) | 🚧 In Progress |
+| [Software Design](Balance-Bot-Gazebo-Simulation) | 🚧 In Progress |
 | [Controller Design](Balance-Bot-Controller-Design) | 🚧 In Progress |
 
 - Developed in C++ on the ESP32-S3 with FreeRTOS for real-time multitasking.
