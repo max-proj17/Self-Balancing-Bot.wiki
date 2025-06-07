@@ -40,9 +40,9 @@ The Kalman filter model assumes a simplified linear kinematic system where angul
 
 This is a constant velocity model where:
 
-- \( \theta_t \) is the pitch angle at time \( t \)
-- \( \dot{\theta}_t \) is the angular velocity at time \( t \)
-- \( dt \) is the time step duration
+- $\theta_t$ is the pitch angle at time $t$
+- $\dot{\theta}_t$ is the angular velocity at time $t$
+- $dt$ is the time step duration
 
 These equations describe the expected state evolution: angle is integrated over time, and angular velocity is assumed to stay constant between updates. This assumption holds for short intervals and under minimal external forces (like motor torques or disturbances).
 
