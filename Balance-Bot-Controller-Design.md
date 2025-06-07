@@ -32,7 +32,9 @@ The Kalman filter estimates the true pitch angle based on noisy IMU measurements
 The Kalman filter model assumes a simplified linear kinematic system where angular position and angular velocity evolve according to:
 
 ```math
-\theta_{t+1} = \theta_t + \dot{\theta}_t \cdot dt \\
+\theta_{t+1} = \theta_t + \dot{\theta}_t \cdot dt
+```
+```math
 \dot{\theta}_{t+1} = \dot{\theta}_t
 ```
 
