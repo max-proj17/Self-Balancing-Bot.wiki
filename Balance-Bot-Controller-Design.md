@@ -31,88 +31,68 @@ The Kalman filter estimates the true pitch angle based on noisy IMU measurements
 x = \begin{bmatrix} \theta \\ \dot{\theta} \end{bmatrix}
 ```
 
-- `x`: Estimated state vector containing angle `θ` and angular velocity `θ̇`.
+- `x`: Estimated state vector containing pitch angle and angular velocity.
 
 ### Matrices
 
-```python
-self.dt = dt
+```math
+x = \begin{bmatrix} 0 \\ 0 \end{bmatrix}
 ```
-- Time step between measurements.
+- Initial state (zero angle and angular velocity)
 
-```python
-self.x = np.array([[0.0], [0.0]])  # [angle, rate]
+```math
+P = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
 ```
-- Initial state estimate: 0 angle and 0 angular velocity.
+- Covariance matrix — initial uncertainty of the state estimate
 
-```python
-self.P = np.eye(2)
+```math
+F = \begin{bmatrix} 1 & dt \\ 0 & 1 \end{bmatrix}
 ```
-- Estimate covariance matrix (uncertainty in the state estimate).
+- State transition model — predicts the next state over time step `dt`
 
-```python
-self.F = np.array([[1, dt], [0, 1]])
+```math
+H = \begin{bmatrix} 1 & 0 \end{bmatrix}
 ```
-- State transition matrix — models how the state evolves over time.
+- Observation model — maps the state to the measurement (pitch only)
 
-```python
-self.H = np.array([[1, 0]])
+```math
+Q = \begin{bmatrix} Q_{angle} & 0 \\ 0 & Q_{rate} \end{bmatrix}
 ```
-- Observation matrix — maps the state vector to the observed measurement (angle only).
+- Process noise covariance — uncertainty in prediction
 
-```python
-self.Q = np.array([[Q_angle, 0], [0, Q_rate]])
+```math
+R = \begin{bmatrix} R_{angle} \end{bmatrix}
 ```
-- Process noise covariance matrix — represents uncertainty in the model dynamics.
-  - `Q_angle`: Variance in angle prediction.
-  - `Q_rate`: Variance in rate prediction.
-
-```python
-self.R = np.array([[R_angle]])
-```
-- Measurement noise covariance — variance in the IMU pitch measurement.
+- Measurement noise covariance — uncertainty in sensor reading
 
 ---
 
 ### Prediction Step
 
 ```math
-F = \begin{bmatrix} 1 & dt \\ 0 & 1 \end{bmatrix}
-
-x = F \cdot x
+x = F \cdot x \\
 P = F \cdot P \cdot F^T + Q
 ```
-
-- Predict the next state and its uncertainty using the system model.
 
 ---
 
 ### Update Step
 
 ```math
-y = z - H \cdot x
+y = z - H \cdot x \\
 ```
-- Measurement residual — difference between actual and predicted measurement.
-
 ```math
-S = H \cdot P \cdot H^T + R
+S = H \cdot P \cdot H^T + R \\
 ```
-- Residual covariance — total uncertainty in the residual.
-
 ```math
-K = P \cdot H^T \cdot S^{-1}
+K = P \cdot H^T \cdot S^{-1} \\
 ```
-- Kalman gain — determines how much the prediction should be corrected using the measurement.
-
 ```math
-x = x + K \cdot y
+x = x + K \cdot y \\
 ```
-- Update state estimate using the measurement.
-
 ```math
 P = (I - K \cdot H) \cdot P
 ```
-- Update estimate uncertainty — becomes smaller after measurement update.
 
 ---
 
@@ -121,8 +101,6 @@ P = (I - K \cdot H) \cdot P
 ```math
 \text{pitch\_est} = x[0]
 ```
-
-- The filtered pitch angle estimate is the first value in the updated state vector.
 
 ---
 
