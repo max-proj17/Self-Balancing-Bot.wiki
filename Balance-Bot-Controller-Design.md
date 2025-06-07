@@ -1,1 +1,102 @@
-#
+# PID Controller & Kalman Filter
+
+## Overview
+
+I utilize a **PID controller** in combination with a **Kalman filter** to stabilize a self-balancing robot. The controller receives filtered pitch angle feedback and outputs velocity commands to the wheels to maintain an upright position.
+
+---
+
+## Control System Breakdown
+
+### Feedback Loop Structure
+
+| Element        | Role                                                |
+| -------------- | --------------------------------------------------- |
+| **Setpoint**   | `0 rad` (desired upright pitch)                     |
+| **Sensor**     | IMU (provides noisy pitch measurements) |
+| **Filter**     | Kalman1D (filters noise from pitch signal)          |
+| **Error**      | `-pitch_est` (setpoint - filtered pitch estimate)   |
+| **Controller** | PID (computes corrective velocity command)          |
+| **Actuator**   | Wheel motors (apply equal and opposite velocities)  |
+
+---
+
+## Kalman Filter (1D)
+
+The Kalman filter estimates the true pitch angle based on noisy IMU measurements.
+
+### State Vector
+
+```math
+x = \begin{bmatrix} \theta \\ \dot{\theta} \end{bmatrix}
+```
+
+### Prediction Step
+
+```math
+F = \begin{bmatrix} 1 & dt \\ 0 & 1 \end{bmatrix}
+
+x = F \cdot x
+P = F \cdot P \cdot F^T + Q
+```
+
+### Update Step
+
+```math
+y = z - H \cdot x
+S = H \cdot P \cdot H^T + R
+K = P \cdot H^T \cdot S^{-1}
+x = x + K \cdot y
+P = (I - K \cdot H) \cdot P
+```
+
+### Output
+
+```math
+\text{pitch\_est} = x[0]
+```
+
+---
+
+## PID Controller
+
+The PID controller outputs a velocity command based on the filtered pitch angle.
+
+### Inputs
+
+```math
+\text{error} = 0 - \text{pitch\_est} = -\text{pitch\_est}
+```
+
+### Control Law
+
+```math
+u = K_p \cdot e + K_i \cdot \int e \, dt + K_d \cdot \frac{de}{dt}
+```
+
+Where:
+
+- `Kp`, `Ki`, and `Kd` are the proportional, integral, and derivative gains.
+- `e` is the pitch error.
+- `u` is the resulting velocity command.
+
+---
+
+## Actuation
+
+The output from the PID controller is applied as velocity commands to the robot's wheels in opposite directions:
+
+```python
+p.setJointMotorControl2(..., targetVelocity=u)      # Left wheel
+p.setJointMotorControl2(..., targetVelocity=-u)     # Right wheel
+```
+
+This creates a restoring torque to counteract deviations in pitch.
+
+---
+
+## Summary
+
+- **Kalman Filter**: Estimates clean pitch data from noisy IMU.
+- **PID Controller**: Generates control signal based on estimated pitch.
+- **Feedback Loop**: Continuously corrects orientation to maintain balance.
