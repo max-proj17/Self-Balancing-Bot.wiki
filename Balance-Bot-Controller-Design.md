@@ -40,15 +40,13 @@ x = F \cdot x
 P = F \cdot P \cdot F^T + Q
 ```
 
-### Update Step
+### Update Step:
+- y = z - H·x
+- S = H·P·Hᵀ + R
+- K = P·Hᵀ·S⁻¹
+- x = x + K·y
+- P = (I - K·H)·P
 
-$$
-y = z - H \cdot x \\
-S = H \cdot P \cdot H^T + R \\
-K = P \cdot H^T \cdot S^{-1} \\
-x = x + K \cdot y \\
-P = (I - K \cdot H) \cdot P
-$$
 
 ### Output
 
