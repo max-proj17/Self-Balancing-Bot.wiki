@@ -39,9 +39,38 @@ The Kalman filter model assumes a simplified linear kinematic system where angul
 ```
 
 This is a constant velocity model where:
-- Angular position is integrated over time from angular velocity.
-- Angular velocity is assumed to stay constant between updates (in the absence of control input or external torque).
-- IMU provides noisy measurements of pitch angle, which are corrected using these dynamics.
+
+- \( \theta_t \) is the pitch angle at time \( t \)
+- \( \dot{\theta}_t \) is the angular velocity at time \( t \)
+- \( dt \) is the time step duration
+
+These equations describe the expected state evolution: angle is integrated over time, and angular velocity is assumed to stay constant between updates. This assumption holds for short intervals and under minimal external forces (like motor torques or disturbances).
+
+To use this in a Kalman filter, we express the system in matrix form:
+
+```math
+x_t = \begin{bmatrix} \theta_t \\ \dot{\theta}_t \end{bmatrix}
+```
+
+With the transition model:
+
+```math
+x_{t+1} = F \cdot x_t
+```
+
+Where:
+
+```math
+F = \begin{bmatrix} 1 & dt \\ 0 & 1 \end{bmatrix}
+```
+
+This matrix performs the same operation as the physics equations: advancing pitch angle using angular velocity, and keeping angular velocity constant.
+
+The IMU provides only the pitch angle, not the angular velocity. So the measurement model is:
+
+```math
+z_t = H \cdot x_t, \quad H = \begin{bmatrix} 1 & 0 \end{bmatrix}
+```
 
 ---
 
@@ -92,6 +121,7 @@ R = \begin{bmatrix} R_{angle} \end{bmatrix}
 ```math
 x = F \cdot x
 ```
+
 ```math
 P = F \cdot P \cdot F^T + Q
 ```
@@ -103,15 +133,19 @@ P = F \cdot P \cdot F^T + Q
 ```math
 y = z - H \cdot x
 ```
+
 ```math
 S = H \cdot P \cdot H^T + R
 ```
+
 ```math
 K = P \cdot H^T \cdot S^{-1}
 ```
+
 ```math
 x = x + K \cdot y
 ```
+
 ```math
 P = (I - K \cdot H) \cdot P
 ```
