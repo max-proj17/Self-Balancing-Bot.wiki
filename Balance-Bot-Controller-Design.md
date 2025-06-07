@@ -25,6 +25,24 @@ I utilize a **PID controller** in combination with a **Kalman filter** to stabil
 
 The Kalman filter estimates the true pitch angle based on noisy IMU measurements.
 
+---
+
+### Physics Basis
+
+The Kalman filter model assumes a simplified linear kinematic system where angular position and angular velocity evolve according to:
+
+```math
+\theta_{t+1} = \theta_t + \dot{\theta}_t \cdot dt \\
+\dot{\theta}_{t+1} = \dot{\theta}_t
+```
+
+This is a constant velocity model where:
+- Angular position is integrated over time from angular velocity.
+- Angular velocity is assumed to stay constant between updates (in the absence of control input or external torque).
+- IMU provides noisy measurements of pitch angle, which are corrected using these dynamics.
+
+---
+
 ### State Vector
 
 ```math
