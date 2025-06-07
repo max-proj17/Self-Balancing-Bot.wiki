@@ -60,7 +60,7 @@ P = (I - K \cdot H) \cdot P
 ### Output
 
 ```math
-pitch_est = x[0]
+\text{pitch\_est} = x[0]
 ```
 
 ---
