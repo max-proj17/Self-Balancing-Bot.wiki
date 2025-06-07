@@ -2,7 +2,7 @@
 
 ## Overview
 
-I utilize a **PID controller** in combination with a **Kalman filter** to stabilize a self-balancing robot. The controller receives filtered pitch angle feedback and outputs velocity commands to the wheels to maintain an upright position.
+I utilize a **PID controller** in combination with a **Kalman filter** to stabilize a self-balancing robot. The controller receives filtered pitch angle and angular velocity feedback (from the IMU) and outputs velocity commands to the wheels to maintain an upright position.
 
 ---
 
@@ -13,8 +13,8 @@ I utilize a **PID controller** in combination with a **Kalman filter** to stabil
 | Element        | Role                                                |
 | -------------- | --------------------------------------------------- |
 | **Setpoint**   | `0 rad` (desired upright pitch)                     |
-| **Sensor**     | IMU (provides noisy pitch measurements)             |
-| **Filter**     | Kalman1D (filters noise from pitch signal)          |
+| **Sensor**     | IMU (provides noisy pitch & gyro-rate measurements) |
+| **Filter**     | Kalman1D (filters noise from pitch & rate signals)  |
 | **Error**      | `-pitch_est` (setpoint - filtered pitch estimate)   |
 | **Controller** | PID (computes corrective velocity command)          |
 | **Actuator**   | Wheel motors (apply equal and opposite velocities)  |
@@ -23,7 +23,7 @@ I utilize a **PID controller** in combination with a **Kalman filter** to stabil
 
 ## Kalman Filter (1D)
 
-The Kalman filter estimates the true pitch angle based on noisy IMU measurements.
+The Kalman filter estimates the true pitch angle and angular velocity based on noisy IMU measurements.
 
 ---
 
@@ -66,10 +66,11 @@ F = \begin{bmatrix} 1 & dt \\ 0 & 1 \end{bmatrix}
 
 This matrix performs the same operation as the physics equations: advancing pitch angle using angular velocity, and keeping angular velocity constant.
 
-The IMU provides only the pitch angle, not the angular velocity. So the measurement model is:
+The IMU provides both the pitch angle (from accelerometer/gyro fusion) and the angular velocity (from the gyroscope). So the measurement model is:
 
 ```math
-z_t = H \cdot x_t, \quad H = \begin{bmatrix} 1 & 0 \end{bmatrix}
+z_t = H \cdot x_t, \quad 
+H = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
 ```
 
 ---
@@ -100,9 +101,9 @@ F = \begin{bmatrix} 1 & dt \\ 0 & 1 \end{bmatrix}
 - State transition model — predicts the next state over time step `dt`
 
 ```math
-H = \begin{bmatrix} 1 & 0 \end{bmatrix}
+H = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
 ```
-- Observation model — maps the state to the measurement (pitch only)
+- Observation model — maps the state to the measurement (angle and rate)
 
 ```math
 Q = \begin{bmatrix} Q_{angle} & 0 \\ 0 & Q_{rate} \end{bmatrix}
@@ -110,9 +111,9 @@ Q = \begin{bmatrix} Q_{angle} & 0 \\ 0 & Q_{rate} \end{bmatrix}
 - Process noise covariance — uncertainty in prediction
 
 ```math
-R = \begin{bmatrix} R_{angle} \end{bmatrix}
+R = \begin{bmatrix} R_{angle} & 0 \\ 0 & R_{rate} \end{bmatrix}
 ```
-- Measurement noise covariance — uncertainty in sensor reading
+- Measurement noise covariance — uncertainty in IMU readings (angle and rate)
 
 ---
 
@@ -158,6 +159,10 @@ P = (I - K \cdot H) \cdot P
 \text{pitch\_est} = x[0]
 ```
 
+```math
+\text{rate\_est} = x[1]
+```
+
 ---
 
 ## PID Controller
@@ -199,6 +204,6 @@ This creates a restoring torque to counteract deviations in pitch.
 
 ## Summary
 
-- **Kalman Filter**: Estimates clean pitch data from noisy IMU.
-- **PID Controller**: Generates control signal based on estimated pitch.
+- **Kalman Filter**: Estimates clean pitch angle and angular velocity from noisy IMU data.
+- **PID Controller**: Generates a control signal based on the estimated pitch.
 - **Feedback Loop**: Continuously corrects orientation to maintain balance.
