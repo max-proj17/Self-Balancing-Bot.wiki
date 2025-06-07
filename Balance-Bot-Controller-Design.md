@@ -70,7 +70,9 @@ R = \begin{bmatrix} R_{angle} \end{bmatrix}
 ### Prediction Step
 
 ```math
-x = F \cdot x \\
+x = F \cdot x
+```
+```math
 P = F \cdot P \cdot F^T + Q
 ```
 
@@ -79,16 +81,16 @@ P = F \cdot P \cdot F^T + Q
 ### Update Step
 
 ```math
-y = z - H \cdot x \\
+y = z - H \cdot x
 ```
 ```math
-S = H \cdot P \cdot H^T + R \\
+S = H \cdot P \cdot H^T + R
 ```
 ```math
-K = P \cdot H^T \cdot S^{-1} \\
+K = P \cdot H^T \cdot S^{-1}
 ```
 ```math
-x = x + K \cdot y \\
+x = x + K \cdot y
 ```
 ```math
 P = (I - K \cdot H) \cdot P
