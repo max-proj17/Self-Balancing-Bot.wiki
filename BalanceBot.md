@@ -3,10 +3,10 @@
 | Component | Status |
 |:--------|:-------|
 | [Hardware Design](Balance-Bot-Hardware-Design) | 🚧 In Progress |
-| [PyBullet Simulation Design](Balance-Bot-PyBullet-Simulation) | 🚧 In Progress |
+| [PyBullet Simulation Design](Balance-Bot-PyBullet-Simulation) | ✅ Complete! |
 | [Gazebo Simulation Design](Balance-Bot-Gazebo-Simulation) | 🚧 In Progress |
 | [Embedded Software Design](Balance-Bot-Embedded-Software-Design) | 🚧 In Progress |
-| [Controller Design](Balance-Bot-Controller-Design) | 🚧 In Progress |
+| [Controller Design](Balance-Bot-Controller-Design) | ✅ Complete! |
 
 - Developed in C++ on the ESP32-S3 with FreeRTOS for real-time multitasking.
 - Implements Proportional, Integral, and Derivative (PID) control for optimal balance and stability control.
