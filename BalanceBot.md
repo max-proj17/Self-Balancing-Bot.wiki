@@ -4,7 +4,7 @@
 |:--------|:-------|
 | [Hardware Design](Balance-Bot-Hardware-Design) | 🚧 In Progress |
 | [PyBullet Simulation Design](Balance-Bot-PyBullet-Simulation) | ✅ Complete! |
-| [Gazebo Simulation Design](Balance-Bot-Gazebo-Simulation) | 🚧 In Progress |
+| [Gazebo Simulation Design](Balance-Bot-Gazebo-Simulation) | ✅ Complete! |
 | [Embedded Software Design](Balance-Bot-Embedded-Software-Design) | 🚧 In Progress |
 | [Controller Design](Balance-Bot-Controller-Design) | ✅ Complete! |
 
