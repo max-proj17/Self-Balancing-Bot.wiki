@@ -192,15 +192,18 @@ Where:
 ## Actuation
 
 The output from the PID controller is applied as velocity commands to the robot's wheels in opposite directions:
-
 ```python
 p.setJointMotorControl2(..., targetVelocity=u)      # Left wheel
 p.setJointMotorControl2(..., targetVelocity=-u)     # Right wheel
 ```
 
-This creates a restoring torque to counteract deviations in pitch.
+In ROS 2 (C++), this is done via `Float64MultiArray` publishers:
+```cpp
+left_cmd_pub_->publish({u});    // Left wheel
+right_cmd_pub_->publish({-u});  // Right wheel
+```
 
----
+This creates a restoring torque to counteract deviations in pitch.
 
 ## Summary
 
