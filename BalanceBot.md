@@ -1,5 +1,3 @@
-# Navigation
-
 | Component | Status |
 |:--------|:-------|
 | [Hardware Design](Balance-Bot-Hardware-Design) | ✅ Complete! |
