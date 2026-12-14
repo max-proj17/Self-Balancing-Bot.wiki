@@ -2,10 +2,10 @@
 
 | Component | Status |
 |:--------|:-------|
-| [Hardware Design](Balance-Bot-Hardware-Design) | 🚧 In Progress |
+| [Hardware Design](Balance-Bot-Hardware-Design) | ✅ Complete! |
 | [PyBullet Simulation Design](Balance-Bot-PyBullet-Simulation) | ✅ Complete! |
 | [Gazebo Simulation Design](Balance-Bot-Gazebo-Simulation) | ✅ Complete! |
-| [Embedded Software Design](Balance-Bot-Embedded-Software-Design) | 🚧 In Progress |
+| [Embedded Software Design](Balance-Bot-Embedded-Software-Design) | ✅ Complete! |
 | [Controller Design](Balance-Bot-Controller-Design) | ✅ Complete! |
 
 ![BalanceBot in Gazebo](https://raw.githubusercontent.com/max-proj17/Robotics-Projects/main/Self-Balancing-Bot-Pid/images/bot-in-gazebo.png)
