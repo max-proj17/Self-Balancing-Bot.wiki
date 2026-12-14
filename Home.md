@@ -6,7 +6,7 @@
 | [Embedded Software Design](Balance-Bot-Embedded-Software-Design) | ✅ Complete! |
 | [Controller Design](Balance-Bot-Controller-Design) | ✅ Complete! |
 
-![BalanceBot in Gazebo](https://raw.githubusercontent.com/max-proj17/Robotics-Projects/main/Self-Balancing-Bot-Pid/images/bot-in-gazebo.png)
+![BalanceBot in Gazebo](https://raw.githubusercontent.com/max-proj17/Robotics-Projects/main/Self-Balancing-Bot-Pid/images/balancebot.png)
 
 - Developed in C++ on the ESP32-S3 with FreeRTOS for real-time multitasking.
 - Implements Proportional, Integral, and Derivative (PID) control for optimal balance and stability control.
