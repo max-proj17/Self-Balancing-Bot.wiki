@@ -15,8 +15,6 @@
 - **IMU**: MPU-9250 mounted at the center of mass for best balance sensing
 - **Encoders**: One AS5600 per wheel to measure rotation speed and distance
 
-## 4. Filtering
-
 ## Future Improvements
 
 - More accurate physical properties from CAD modeling
