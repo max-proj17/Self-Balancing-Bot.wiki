@@ -1,14 +1,16 @@
 ## 1. Chassis
+![BalanceBot in Gazebo](https://raw.githubusercontent.com/max-proj17/Robotics-Projects/main/Self-Balancing-Bot-Pid/images/chassis.png)
 
-- Simple rectangular body
+- Simple rectangular body for simulation
 - Designed for stability and easy 3D printing
-- Mount points for IMU and wheel encoders
+- IMU is mounted so the chip is in line with the motor shaft axis.
 
 ## 2. Wheels
+![BalanceBot in Gazebo](https://raw.githubusercontent.com/max-proj17/Robotics-Projects/main/Self-Balancing-Bot-Pid/images/wheels.png)
 
-- Two identical wheels
-- Differential drive configuration
+- Wheels were mounted on the Nema 17 motors via a x6 M3 hole wheel hub.
 - Simulated as continuous joints in URDF
+- Wheels were covered with grip tape to increase traction.
 
 ## 3. Sensors + Components
 
@@ -18,8 +20,4 @@
 
 ![BalanceBot in Gazebo](https://raw.githubusercontent.com/max-proj17/Robotics-Projects/main/Self-Balancing-Bot-Pid/images/High-Level-Schematic.png)
 
-## Future Improvements
-
-- More accurate physical properties from CAD modeling
-- Add a simulated battery and wiring model
 
